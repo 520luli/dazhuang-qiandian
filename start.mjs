@@ -59,10 +59,16 @@ async function handleExtra(req, res) {
   let u; try { u = new URL(req.url, 'http://localhost'); } catch (e) { return false; }
   const p = u.pathname;
   const isProxy = p.indexOf('/api/mantle/') === 0;
+  const isPing = p === '/api/mantle-ping';
   const isResume = p === '/api/auth/resume';
-  if (!isProxy && !isResume) return false;
+  if (!isProxy && !isResume && !isPing) return false;
 
   if (req.method === 'OPTIONS') { cors(req, res); res.writeHead(204); res.end(); return true; }
+  if (isPing) {
+    if (req.method !== 'GET') { sendJson(req, res, 405, { error: 'method not allowed' }); return true; }
+    sendJson(req, res, 200, { ok: true, proxy: true, ver: '2.9.13' });
+    return true;
+  }
   if (isResume) {
     if (req.method !== 'POST') { sendJson(req, res, 405, { error: 'method not allowed' }); return true; }
     let b = {}; try { b = JSON.parse((await readRaw(req, 1e6)).toString('utf8') || '{}'); } catch (e) { b = {}; }
