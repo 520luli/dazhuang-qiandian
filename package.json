@@ -1,0 +1,12 @@
+{
+  "name": "dazhuang-qiandian-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node fetch-deps.mjs",
+    "start": "node gateway.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
