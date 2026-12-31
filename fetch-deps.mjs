@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const BASE = 'https://gitee.com/liang-m/dazhuang-qiandian/raw/master/';
 const FILES = [
-  ['gateway.mjs', '047f0766376db14675c8e62440d9c0aadc5df1fd60a099e7b6cbd4e898810941'],
   ['bridge.js', '2a65cc4b604ea2df29311f06d10a48c0147174236951cc7fa87743c74278c837'],
   ['dazhuang-v2.9.11.html.gz', '0ea54c1f370aae5396c379f41372dce66035ecdb24c4ab92abdbbf776d4219e2'],
 ];
