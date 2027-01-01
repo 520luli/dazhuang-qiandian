@@ -1,25 +1,4 @@
-// 打桩千年 v2.9.11 — Render 构建脚本：从 Gitee 拉取网关与主页面并校验 SHA-256
-import fs from 'node:fs';
-import crypto from 'node:crypto';
-const BASE = 'https://gitee.com/liang-m/dazhuang-qiandian/raw/master/';
-const FILES = [
-  ['bridge.js', '2a65cc4b604ea2df29311f06d10a48c0147174236951cc7fa87743c74278c837'],
-  ['dazhuang-v2.9.11.html.gz', '0ea54c1f370aae5396c379f41372dce66035ecdb24c4ab92abdbbf776d4219e2'],
-];
-const sha = b => crypto.createHash('sha256').update(b).digest('hex');
-for (const [name, want] of FILES) {
-  let lastErr;
-  for (let i = 1; i <= 3; i++) {
-    try {
-      const r = await fetch(BASE + name, { redirect: 'follow', headers: { 'user-agent': 'dazhuang-render-build' } });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const buf = Buffer.from(await r.arrayBuffer());
-      const got = sha(buf);
-      if (got !== want) throw new Error('SHA-256 mismatch ' + got);
-      fs.writeFileSync(name, buf);
-      console.log('[fetch-deps] OK', name, buf.length, got.slice(0, 12));
-      lastErr = null; break;
-    } catch (e) { lastErr = e; console.warn('[fetch-deps] try', i, 'failed for', name, e.message); }
-  }
-  if (lastErr) { console.error('[fetch-deps] FAILED', name, lastErr.message); process.exit(1); }
-}
+// 打桩千年 v2.9.18 — Zeabur/Railway 网关构建脚本
+// 游戏页面由豆包应用 app_17mrataz14k 托管；本仓库只部署云端网关（API + WebSocket）。
+// 不再从 Gitee 拉取已过期的 v2.9.11 页面与 bridge.js，避免旧文件覆盖或构建失败。
+console.log('[fetch-deps] gateway-only v2.9.18: no external files required');

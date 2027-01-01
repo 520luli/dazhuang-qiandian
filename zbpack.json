@@ -1,0 +1,4 @@
+{
+  "build_command": "node fetch-deps.mjs",
+  "start_command": "node gateway.mjs"
+}

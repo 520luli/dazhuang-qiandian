@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node fetch-deps.mjs",
-    "start": "node start.mjs"
+    "start": "node gateway.mjs"
   },
   "engines": {
     "node": ">=18"
